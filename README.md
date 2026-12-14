@@ -21,14 +21,16 @@ Generated with Angular CLI 22.3.1 (Angular 22.3, standalone components, SCSS, no
 
 A media library of 13 mock entries (images, videos, audio, text, files) in one semantic `<table>`. From 64rem up it is a regular table; below that, CSS turns each row into a card. The markup is identical in both layouts.
 
-| Column | Type | Shown as |
-|---|---|---|
-| ID | `id` | monospace code |
-| Name | `text` (emphasis) | bold; card title on small screens |
-| Description | `text` | muted text |
-| Created, Modified | `date` | `<time datetime>`, e.g. "3 Jun 2026, 10:15"; labelled in the card layout |
-| Type | `mediaType` | coloured badge |
-| Preview | `preview` | per media type, see below |
+| Column | Type | Shown as | Sorting |
+|---|---|---|---|
+| ID | `id` | monospace code | – |
+| Name | `text` (emphasis) | bold; card title on small screens | A–Z |
+| Description | `text` | muted text | A–Z |
+| Created, Modified | `date` | `<time datetime>`, e.g. "3 Jun 2026, 10:15"; labelled in the card layout | chronological |
+| Type | `mediaType` | coloured badge | A–Z by label |
+| Preview | `preview` | per media type, see below | – |
+
+**Sorting:** by default by Modified, newest first. The whole header cell is a button; arrows show the current direction, and `aria-sort` plus the table caption announce it to screen readers. A click on the active column flips the direction; a new column starts A–Z for text and newest first for dates. Text compares case- and accent-insensitive with numbers by value ("Notes 9" before "Notes 10"). On small screens, the same header row turns into a "Sort by" bar of chips via CSS. Sorting is a pure function (`sorting.ts`) behind a `computed()`, and the sort state is a `model()`, so a parent could persist it (e.g. in the URL).
 
 **Previews** all have the same size (6×4rem), so rows line up:
 - **Image:** thumbnail (separate small file, lazy-loaded) → opens the full image.
@@ -41,15 +43,15 @@ A media library of 13 mock entries (images, videos, audio, text, files) in one s
 
 **Code structure** (`src/app`):
 - `media/`: types (`MediaEntry`, a discriminated union per media type), mock data, formatting helpers
-- `media-table/`: the table and its column definitions (`columns.ts`); cells render by column *type*, so columns are configuration
+- `media-table/`: the table, its column definitions (`columns.ts`) and sorting (`sorting.ts`); cells render and sort by column *type*, so columns are configuration
 - `media-preview/`: the type-specific preview in the table cell
 - `media-viewer/`: the `<dialog>` overlay
 
 **Mock media** is local in `public/media` (≈ 500 KB), generated on macOS with `scripts/generate-media.swift` (images, videos, PDF) and `scripts/generate-audio.sh` (text-to-speech), so the app works offline and there are no licensing questions.
 
-**Tests** (51, Vitest + jsdom): every media type in the preview and the viewer, every column type, the formatting helpers, opening/closing the viewer, and both layouts. jsdom has a fixed viewport and ignores media queries, so the small-screen test copies the rules from the `@media` block into the page and checks the computed styles (`table`/`table-row` vs `block`/`grid`, header visually hidden but not removed, same markup). That checks the CSS contract, not pixels: visual checks would need browser tests (Playwright), which means a new dev dependency.
+**Tests** (70, Vitest + jsdom): every media type in the preview and the viewer, every column type, sorting (default, per column type, clicking headers, `aria-sort`), the formatting helpers, opening/closing the viewer, and both layouts. jsdom has a fixed viewport and ignores media queries, so the small-screen test copies the rules from the `@media` block into the page and checks the computed styles (`table`/`table-row` vs `block`/`grid`, header row as sort bar, same markup). That checks the CSS contract, not pixels: visual checks would need browser tests (Playwright), which means a new dev dependency.
 
-**Left out for now:** sorting and filtering (next step: signals + `computed()`, `aria-sort` on headers), column show/hide/reorder, paging, editing or deleting entries, dark mode, i18n (dates use the browser's time zone with an English format).
+**Left out for now:** filtering (next step: a text search plus media type filter, another `computed()` before the sort), multi-column sorting, column show/hide/reorder, paging, editing or deleting entries, dark mode, i18n (dates use the browser's time zone with an English format).
 
 ## My thoughts on the assignment
 

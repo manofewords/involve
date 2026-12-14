@@ -26,6 +26,17 @@ describe('MediaTable', () => {
     return element!;
   }
 
+  function header(columnKey: string): HTMLTableCellElement {
+    const element = host.querySelector<HTMLTableCellElement>(
+      `thead th[data-column="${columnKey}"]`,
+    );
+    expect(element, `header ${columnKey}`).not.toBeNull();
+    return element!;
+  }
+
+  const rowIds = () =>
+    Array.from(host.querySelectorAll('tbody td[data-column="id"]'), (td) => td.textContent?.trim());
+
   describe('structure', () => {
     beforeEach(() => render());
 
@@ -119,6 +130,79 @@ describe('MediaTable', () => {
     expect(empty?.getAttribute('colspan')).toBe(String(MEDIA_COLUMNS.length));
   });
 
+  describe('sorting', () => {
+    const older = entryOfType('video', {
+      id: 'older',
+      name: 'Beta',
+      modifiedAt: '2026-01-01T00:00:00Z',
+    });
+    const newer = entryOfType('image', {
+      id: 'newer',
+      name: 'Alpha',
+      modifiedAt: '2026-06-01T00:00:00Z',
+    });
+
+    beforeEach(() => render([older, newer]));
+
+    it('sorts by modified date, newest first, by default', () => {
+      expect(rowIds()).toEqual(['newer', 'older']);
+      expect(header('modified').getAttribute('aria-sort')).toBe('descending');
+      expect(header('modified').querySelector('.sort-indicator--desc')).not.toBeNull();
+    });
+
+    it('makes only name, description, dates and type sortable, with a button over the whole header', () => {
+      const sortable = Array.from(
+        host.querySelectorAll<HTMLElement>('thead th:has(> button.sort-button)'),
+        (th) => th.dataset['column'],
+      );
+      expect(sortable).toEqual(['name', 'description', 'created', 'modified', 'type']);
+      expect(header('id').querySelector('button')).toBeNull();
+      expect(header('preview').querySelector('button')).toBeNull();
+    });
+
+    it('sorts by a column when its header is clicked, and flips on a second click', async () => {
+      header('name').querySelector('button')!.click();
+      await fixture.whenStable();
+
+      expect(rowIds()).toEqual(['newer', 'older']); // Alpha, Beta
+      expect(header('name').getAttribute('aria-sort')).toBe('ascending');
+      expect(header('name').querySelector('.sort-indicator--asc')).not.toBeNull();
+      // Only the sorted column carries aria-sort and a highlighted arrow.
+      expect(header('modified').hasAttribute('aria-sort')).toBe(false);
+      expect(
+        header('modified').querySelector('.sort-indicator--asc, .sort-indicator--desc'),
+      ).toBeNull();
+
+      header('name').querySelector('button')!.click();
+      await fixture.whenStable();
+
+      expect(rowIds()).toEqual(['older', 'newer']);
+      expect(header('name').getAttribute('aria-sort')).toBe('descending');
+    });
+
+    it('sorts by media type label', async () => {
+      header('type').querySelector('button')!.click();
+      await fixture.whenStable();
+      expect(rowIds()).toEqual(['newer', 'older']); // Image, Video
+    });
+
+    it('updates the two-way bound sort and the caption', async () => {
+      header('created').querySelector('button')!.click();
+      await fixture.whenStable();
+
+      expect(fixture.componentInstance.sort()).toEqual({ key: 'created', direction: 'desc' });
+      expect(host.querySelector('caption')?.textContent?.trim()).toBe(
+        'Media entries, sorted by Created, descending',
+      );
+    });
+
+    it('accepts an initial sort from the parent', async () => {
+      fixture.componentRef.setInput('sort', { key: 'name', direction: 'desc' });
+      await fixture.whenStable();
+      expect(rowIds()).toEqual(['older', 'newer']);
+    });
+  });
+
   describe('layout', () => {
     beforeEach(() => render());
 
@@ -138,10 +222,13 @@ describe('MediaTable', () => {
         expect(getComputedStyle(host.querySelector('table')!).display).toBe('block');
         expect(getComputedStyle(row).display).toBe('grid');
         expect(getComputedStyle(row.querySelector('td')!).display).toBe('block');
-        // Headers are hidden visually but stay in the accessibility tree.
-        const thead = getComputedStyle(host.querySelector('thead')!);
-        expect(thead.position).toBe('absolute');
-        expect(thead.display).not.toBe('none');
+        // The header row becomes a "Sort by" bar of the sortable headers.
+        expect(getComputedStyle(host.querySelector('thead tr')!).display).toBe('flex');
+        expect(getComputedStyle(header('name')).position).toBe('static');
+        // Headers that cannot be sorted are hidden visually but stay in the accessibility tree.
+        const idHeader = getComputedStyle(header('id'));
+        expect(idHeader.position).toBe('absolute');
+        expect(idHeader.display).not.toBe('none');
         expect(host.innerHTML).toBe(markup);
       } finally {
         deactivate();

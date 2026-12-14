@@ -5,18 +5,39 @@
 <table class="media-table" role="table">
   <caption class="visually-hidden">
     {{
-      caption()
+      fullCaption()
     }}
   </caption>
   <thead role="rowgroup">
     <tr role="row">
       @for (column of columns(); track column.key) {
-        <th role="columnheader" scope="col" [attr.data-column]="column.key">{{ column.label }}</th>
+        <th
+          role="columnheader"
+          scope="col"
+          [attr.data-column]="column.key"
+          [class.sortable]="isSortable(column)"
+          [attr.aria-sort]="ariaSort(column)"
+        >
+          @if (isSortable(column)) {
+            <!-- The button fills the whole header cell, so the whole header is clickable. -->
+            <button type="button" class="sort-button" (click)="sortBy(column)">
+              {{ column.label }}
+              <span
+                class="sort-indicator"
+                [class.sort-indicator--asc]="ariaSort(column) === 'ascending'"
+                [class.sort-indicator--desc]="ariaSort(column) === 'descending'"
+                aria-hidden="true"
+              ></span>
+            </button>
+          } @else {
+            {{ column.label }}
+          }
+        </th>
       }
     </tr>
   </thead>
   <tbody role="rowgroup">
-    @for (entry of entries(); track entry.id) {
+    @for (entry of sortedEntries(); track entry.id) {
       <tr role="row" class="media-table__row">
         @for (column of columns(); track column.key) {
           <td
