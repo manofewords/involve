@@ -1,3 +1,5 @@
+@use 'styles/mixins' as *;
+
 :root {
   color-scheme: light;
   --color-text: #0f172a;
@@ -10,16 +12,16 @@
   --radius: 0.5rem;
 
   // One colour pair per media type (text on tinted background, contrast ≥ 4.5:1).
-  --color-image: #166534;
-  --color-image-bg: #dcfce7;
-  --color-video: #9a3412;
-  --color-video-bg: #ffedd5;
-  --color-audio: #6b21a8;
-  --color-audio-bg: #f3e8ff;
-  --color-text-type: #1e40af;
-  --color-text-bg: #dbeafe;
-  --color-file: #334155;
-  --color-file-bg: #e2e8f0;
+  --media-image: #166534;
+  --media-image-bg: #dcfce7;
+  --media-video: #9a3412;
+  --media-video-bg: #ffedd5;
+  --media-audio: #6b21a8;
+  --media-audio-bg: #f3e8ff;
+  --media-text: #1e40af;
+  --media-text-bg: #dbeafe;
+  --media-file: #334155;
+  --media-file-bg: #e2e8f0;
 }
 
 *,
@@ -47,10 +49,5 @@ html:has(dialog[open]) {
 }
 
 .visually-hidden {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  @include visually-hidden;
 }

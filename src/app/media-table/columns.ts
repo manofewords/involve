@@ -41,7 +41,6 @@ export interface PreviewColumn extends ColumnBase {
 }
 
 export type Column = IdColumn | TextColumn | DateColumn | MediaTypeColumn | PreviewColumn;
-export type ColumnType = Column['type'];
 
 export const MEDIA_COLUMNS: readonly Column[] = [
   { key: 'id', label: 'ID', type: 'id', value: (entry) => entry.id },

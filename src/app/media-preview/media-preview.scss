@@ -56,10 +56,10 @@
 }
 
 .preview--audio {
-  background: var(--color-audio-bg);
+  background: var(--media-audio-bg);
 
   .preview__play {
-    background: var(--color-audio);
+    background: var(--media-audio);
   }
 }
 
@@ -100,7 +100,7 @@
 .preview__extension {
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: var(--color-file);
+  color: var(--media-file);
 }
 
 .preview__size {

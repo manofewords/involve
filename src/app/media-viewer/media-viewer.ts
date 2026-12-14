@@ -2,7 +2,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
-  computed,
   effect,
   input,
   output,
@@ -29,7 +28,6 @@ export class MediaViewer {
   readonly closed = output<void>();
 
   protected readonly mediaTypeLabels = MEDIA_TYPE_LABELS;
-  protected readonly media = computed(() => this.entry()?.media ?? null);
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
 

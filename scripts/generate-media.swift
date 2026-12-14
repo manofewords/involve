@@ -1,5 +1,7 @@
 // Generates small local mock media for the datatable (images, videos, posters, PDF).
 // Run on macOS: swift scripts/generate-media.swift public/media
+// Uses the AVAssetWriter API that macOS 27 deprecates, on purpose: its replacement only exists on
+// macOS 27, and this way the script also runs on older Macs.
 import AVFoundation
 import CoreGraphics
 import CoreText
@@ -116,6 +118,7 @@ for name in ["alpine-lake", "sunset", "city-night", "forest"] {
   writeJPEG(render(name, 240, 160), "\(name)-thumb.jpg")
 }
 
+@MainActor
 func writeVideo(_ scene: String, seconds: Double) async throws {
   let (w, h, fps) = (640, 360, 24)
   let url = out.appendingPathComponent("\(scene).mp4")

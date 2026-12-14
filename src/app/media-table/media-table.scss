@@ -1,3 +1,5 @@
+@use '../../styles/mixins' as *;
+
 // One markup, two layouts. Large screens get the browser's native table layout plus some
 // styling. Below the breakpoint, the same elements are turned into a list of cards.
 $list-breakpoint: 64rem;
@@ -144,25 +146,11 @@ tbody tr:last-child .cell {
   white-space: nowrap;
 }
 
-.badge--image {
-  background: var(--color-image-bg);
-  color: var(--color-image);
-}
-.badge--video {
-  background: var(--color-video-bg);
-  color: var(--color-video);
-}
-.badge--audio {
-  background: var(--color-audio-bg);
-  color: var(--color-audio);
-}
-.badge--text {
-  background: var(--color-text-bg);
-  color: var(--color-text-type);
-}
-.badge--file {
-  background: var(--color-file-bg);
-  color: var(--color-file);
+@each $type in image, video, audio, text, file {
+  .badge--#{$type} {
+    background: var(--media-#{$type}-bg);
+    color: var(--media-#{$type});
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -210,12 +198,7 @@ tbody tr:last-child .cell {
   }
 
   th:not(.sortable) {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    @include visually-hidden;
   }
 
   .sort-button {

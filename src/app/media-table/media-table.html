@@ -3,11 +3,8 @@
   some browsers drop the implicit table semantics. The roles keep them for screen readers.
 -->
 <table class="media-table" role="table">
-  <caption class="visually-hidden">
-    {{
-      fullCaption()
-    }}
-  </caption>
+  <!-- prettier-ignore -->
+  <caption class="visually-hidden">{{ fullCaption() }}</caption>
   <thead role="rowgroup">
     <tr role="row">
       @for (column of columns(); track column.key) {

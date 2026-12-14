@@ -37,9 +37,6 @@ export interface FileMedia {
 
 export type Media = ImageMedia | VideoMedia | AudioMedia | TextMedia | FileMedia;
 
-/** Media types that open in the viewer overlay. Files are downloaded instead. */
-export type ViewableMedia = Exclude<Media, FileMedia>;
-
 export interface MediaEntry {
   readonly id: string;
   readonly name: string;
