@@ -39,4 +39,33 @@ describe('App', () => {
 
     expect(host.querySelector('video')).toBeNull();
   });
+
+  it('shows "x of y entries" and an empty message when filters match nothing', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const host: HTMLElement = fixture.nativeElement;
+    const count = () => host.querySelector('.page__count')?.textContent?.trim();
+    const search = host.querySelector<HTMLInputElement>('#filter-query')!;
+    const type = async (text: string) => {
+      search.value = text;
+      search.dispatchEvent(new Event('input', { bubbles: true }));
+      await fixture.whenStable();
+    };
+
+    expect(count()).toBe(`${MOCK_ENTRIES.length} entries`);
+
+    await type('video');
+
+    const matching = host.querySelectorAll('tbody tr').length;
+    expect(matching).toBeGreaterThan(0);
+    expect(matching).toBeLessThan(MOCK_ENTRIES.length);
+    expect(count()).toBe(`${matching} of ${MOCK_ENTRIES.length} entries`);
+
+    await type('no such entry');
+
+    expect(count()).toBe(`0 of ${MOCK_ENTRIES.length} entries`);
+    expect(host.querySelector('.cell--empty')?.textContent?.trim()).toBe(
+      'No entries match the filters.',
+    );
+  });
 });

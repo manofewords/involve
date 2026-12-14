@@ -4,6 +4,10 @@ $list-breakpoint: 64rem;
 
 :host {
   display: block;
+  // Same frame as the filter section. `clip` (unlike `hidden`) keeps the sticky header working.
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  overflow: clip;
 }
 
 .media-table {
@@ -99,6 +103,11 @@ th[aria-sort] .sort-button {
   background: var(--color-surface-muted);
 }
 
+// The frame already draws the bottom line.
+tbody tr:last-child .cell {
+  border-bottom: 0;
+}
+
 .cell__id {
   font-size: 0.8rem;
   color: var(--color-text-muted);
@@ -160,6 +169,12 @@ th[aria-sort] .sort-button {
 // List layout for small screens
 // ---------------------------------------------------------------------------
 @media (width < $list-breakpoint) {
+  :host {
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
+
   .media-table,
   tbody {
     display: block;

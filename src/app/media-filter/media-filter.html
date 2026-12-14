@@ -1,0 +1,83 @@
+<details class="filters" [class.filters--active]="activeCount() > 0">
+  <summary class="filters__summary">
+    Filters
+    @if (activeCount() > 0) {
+      <span class="filters__count">{{ activeCount() }} active</span>
+    }
+  </summary>
+
+  <form
+    #form
+    class="filters__form"
+    role="search"
+    (input)="apply(form)"
+    (change)="apply(form)"
+    (submit)="$event.preventDefault()"
+  >
+    <div class="field field--query">
+      <label for="filter-query">Search</label>
+      <input
+        id="filter-query"
+        name="query"
+        type="search"
+        placeholder="Name or description"
+        [value]="filter().query"
+      />
+    </div>
+
+    <div class="field field--type">
+      <label for="filter-type">Type</label>
+      <select id="filter-type" name="type">
+        <option value="" [selected]="filter().type === ''">All types</option>
+        @for (option of typeOptions; track option[0]) {
+          <option [value]="option[0]" [selected]="filter().type === option[0]">
+            {{ option[1] }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <fieldset class="range">
+      <legend>Created</legend>
+      <div class="field">
+        <label for="filter-created-from">From</label>
+        <input
+          id="filter-created-from"
+          name="createdFrom"
+          type="date"
+          [value]="filter().created.from"
+        />
+      </div>
+      <div class="field">
+        <label for="filter-created-to">To</label>
+        <input id="filter-created-to" name="createdTo" type="date" [value]="filter().created.to" />
+      </div>
+    </fieldset>
+
+    <fieldset class="range">
+      <legend>Modified</legend>
+      <div class="field">
+        <label for="filter-modified-from">From</label>
+        <input
+          id="filter-modified-from"
+          name="modifiedFrom"
+          type="date"
+          [value]="filter().modified.from"
+        />
+      </div>
+      <div class="field">
+        <label for="filter-modified-to">To</label>
+        <input
+          id="filter-modified-to"
+          name="modifiedTo"
+          type="date"
+          [value]="filter().modified.to"
+        />
+      </div>
+    </fieldset>
+
+    <div class="filters__actions">
+      <button type="button" class="button" (click)="clear(form)">Clear</button>
+    </div>
+  </form>
+</details>

@@ -20,6 +20,8 @@ export class MediaTable {
   readonly entries = input.required<readonly MediaEntry[]>();
   readonly columns = input<readonly Column[]>(MEDIA_COLUMNS);
   readonly caption = input('Media entries');
+  /** Shown in place of the rows when there are no entries. */
+  readonly emptyMessage = input('No entries yet.');
   /** Current sort. Two-way bindable, so a parent could persist it (e.g. in the URL). */
   readonly sort = model<Sort>(DEFAULT_SORT);
 

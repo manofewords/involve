@@ -75,7 +75,7 @@
     } @empty {
       <tr role="row">
         <td role="cell" class="cell cell--empty" [attr.colspan]="columns().length">
-          No entries yet.
+          {{ emptyMessage() }}
         </td>
       </tr>
     }

@@ -32,6 +32,8 @@ A media library of 13 mock entries (images, videos, audio, text, files) in one s
 
 **Sorting:** by default by Modified, newest first. The whole header cell is a button; arrows show the current direction, and `aria-sort` plus the table caption announce it to screen readers. A click on the active column flips the direction; a new column starts A–Z for text and newest first for dates. Text compares case- and accent-insensitive with numbers by value ("Notes 9" before "Notes 10"). On small screens, the same header row turns into a "Sort by" bar of chips via CSS. Sorting is a pure function (`sorting.ts`) behind a `computed()`, and the sort state is a `model()`, so a parent could persist it (e.g. in the URL).
 
+**Filtering:** a collapsible section (native `<details>`) above the table with a search field (name and description; every word must match, case- and accent-insensitive), a media type select, and a from/to date range each for Created and Modified (whole days, inclusive, in the user's time zone). Filters apply as you type, since all data is local and small (with a backend, I'd debounce the search); "Clear" resets the form and the filter. While filters are applied, the section header shows "N active" and gets an accent border (visible also when collapsed), the page header shows "x of y entries" (`aria-live`, so screen readers hear the new count), and an empty result says "No entries match the filters." The form is a plain `<form>`: one `input`/`change` listener reads it with `FormData`, so no form library is needed. Filtering is a pure function (`media/filtering.ts`) in a `computed()`, applied before sorting.
+
 **Previews** all have the same size (6×4rem), so rows line up:
 - **Image:** thumbnail (separate small file, lazy-loaded) → opens the full image.
 - **Video:** poster with play button and duration → opens a video player.
@@ -45,13 +47,14 @@ A media library of 13 mock entries (images, videos, audio, text, files) in one s
 - `media/`: types (`MediaEntry`, a discriminated union per media type), mock data, formatting helpers
 - `media-table/`: the table, its column definitions (`columns.ts`) and sorting (`sorting.ts`); cells render and sort by column *type*, so columns are configuration
 - `media-preview/`: the type-specific preview in the table cell
+- `media-filter/`: the collapsible filter form
 - `media-viewer/`: the `<dialog>` overlay
 
 **Mock media** is local in `public/media` (≈ 500 KB), generated on macOS with `scripts/generate-media.swift` (images, videos, PDF) and `scripts/generate-audio.sh` (text-to-speech), so the app works offline and there are no licensing questions.
 
-**Tests** (70, Vitest + jsdom): every media type in the preview and the viewer, every column type, sorting (default, per column type, clicking headers, `aria-sort`), the formatting helpers, opening/closing the viewer, and both layouts. jsdom has a fixed viewport and ignores media queries, so the small-screen test copies the rules from the `@media` block into the page and checks the computed styles (`table`/`table-row` vs `block`/`grid`, header row as sort bar, same markup). That checks the CSS contract, not pixels: visual checks would need browser tests (Playwright), which means a new dev dependency.
+**Tests** (92, Vitest + jsdom): every media type in the preview and the viewer, every column type, sorting (default, per column type, clicking headers, `aria-sort`), filtering (each criterion, inclusive date ranges, live updates, clear, "x of y"), the formatting helpers, opening/closing the viewer, and both layouts. jsdom has a fixed viewport and ignores media queries, so the small-screen test copies the rules from the `@media` block into the page and checks the computed styles (`table`/`table-row` vs `block`/`grid`, header row as sort bar, same markup). That checks the CSS contract, not pixels: visual checks would need browser tests (Playwright), which means a new dev dependency.
 
-**Left out for now:** filtering (next step: a text search plus media type filter, another `computed()` before the sort), multi-column sorting, column show/hide/reorder, paging, editing or deleting entries, dark mode, i18n (dates use the browser's time zone with an English format).
+**Left out for now:** keeping filter and sort in the URL (shareable, survives reload), validating that a range's from is before its to (now it simply matches nothing), multi-column sorting, column show/hide/reorder, paging, editing or deleting entries, dark mode, i18n (dates use the browser's time zone with an English format).
 
 ## My thoughts on the assignment
 
