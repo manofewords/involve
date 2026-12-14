@@ -51,7 +51,7 @@
   padding: 0.1rem 0.5rem;
   border-radius: 999px;
   background: var(--color-accent);
-  color: white;
+  color: var(--color-on-accent);
   font-size: 0.75rem;
 }
 
@@ -111,9 +111,7 @@ select {
 select {
   appearance: none;
   padding-inline-end: 2rem;
-  background: var(--color-surface)
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23475569' stroke-width='1.5'/%3E%3C/svg%3E")
-    no-repeat right 0.75rem center;
+  background: var(--color-surface) var(--icon-chevron) no-repeat right 0.75rem center;
 }
 
 input[type='date']::-webkit-date-and-time-value {

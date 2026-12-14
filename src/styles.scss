@@ -1,7 +1,10 @@
 @use 'styles/mixins' as *;
 
+// Light theme by default; the dark theme follows the system setting (`prefers-color-scheme`).
+// Components only use these variables, so the themes differ in this file alone.
 :root {
-  color-scheme: light;
+  // Lets the browser draw native parts (date pickers, scrollbars, search clear button) to match.
+  color-scheme: light dark;
   --color-text: #0f172a;
   --color-text-muted: #475569;
   --color-surface: #ffffff;
@@ -9,7 +12,9 @@
   --color-background: #f8fafc;
   --color-border: #e2e8f0;
   --color-accent: #2563eb;
+  --color-on-accent: #ffffff;
   --radius: 0.5rem;
+  --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23475569' stroke-width='1.5'/%3E%3C/svg%3E");
 
   // One colour pair per media type (text on tinted background, contrast ≥ 4.5:1).
   --media-image: #166534;
@@ -22,6 +27,35 @@
   --media-text-bg: #dbeafe;
   --media-file: #334155;
   --media-file-bg: #e2e8f0;
+  // Background of the audio play button, behind a white triangle.
+  --media-audio-strong: #6b21a8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #e2e8f0;
+    --color-text-muted: #94a3b8;
+    --color-surface: #1e293b;
+    --color-surface-muted: #273449;
+    --color-background: #0f172a;
+    --color-border: #334155;
+    --color-accent: #60a5fa;
+    --color-on-accent: #0f172a;
+    --icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2394a3b8' stroke-width='1.5'/%3E%3C/svg%3E");
+
+    // Light text on dark tints.
+    --media-image: #86efac;
+    --media-image-bg: #14532d;
+    --media-video: #fdba74;
+    --media-video-bg: #7c2d12;
+    --media-audio: #d8b4fe;
+    --media-audio-bg: #3b0764;
+    --media-text: #93c5fd;
+    --media-text-bg: #1e3a8a;
+    --media-file: #cbd5e1;
+    --media-file-bg: #334155;
+    --media-audio-strong: #9333ea;
+  }
 }
 
 *,
