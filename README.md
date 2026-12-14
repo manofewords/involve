@@ -15,7 +15,41 @@ npm run build      # production build into dist/
 npm test           # unit tests (Vitest)
 ```
 
-Generated with Angular CLI 22.3.1 (Angular 22.3, standalone components, SCSS, no SSR, no routing).
+Generated with Angular CLI 22.3.1 (Angular 22.3, standalone components, SCSS, no SSR, no routing). No dependencies beyond Angular itself.
+
+## What's built
+
+A media library of 13 mock entries (images, videos, audio, text, files) in one semantic `<table>`. From 64rem up it is a regular table; below that, CSS turns each row into a card. The markup is identical in both layouts.
+
+| Column | Type | Shown as |
+|---|---|---|
+| ID | `id` | monospace code |
+| Name | `text` (emphasis) | bold; card title on small screens |
+| Description | `text` | muted text |
+| Created, Modified | `date` | `<time datetime>`, e.g. "3 Jun 2026, 10:15"; labelled in the card layout |
+| Type | `mediaType` | coloured badge |
+| Preview | `preview` | per media type, see below |
+
+**Previews** all have the same size (6×4rem), so rows line up:
+- **Image:** thumbnail (separate small file, lazy-loaded) → opens the full image.
+- **Video:** poster with play button and duration → opens a video player.
+- **Audio:** play button with duration → opens an audio player.
+- **Text:** tiny page with the first lines → opens the full text.
+- **File:** extension and size, as a plain download link (no overlay: there is nothing to preview in the browser for CSV/JSON, and PDFs open fine natively).
+
+**Viewer overlay:** native `<dialog>` with `showModal()`. Escape, close button and backdrop click close it; focus returns to the preview that opened it. Media elements only exist while it is open, so playback stops on close.
+
+**Code structure** (`src/app`):
+- `media/`: types (`MediaEntry`, a discriminated union per media type), mock data, formatting helpers
+- `media-table/`: the table and its column definitions (`columns.ts`); cells render by column *type*, so columns are configuration
+- `media-preview/`: the type-specific preview in the table cell
+- `media-viewer/`: the `<dialog>` overlay
+
+**Mock media** is local in `public/media` (≈ 500 KB), generated on macOS with `scripts/generate-media.swift` (images, videos, PDF) and `scripts/generate-audio.sh` (text-to-speech), so the app works offline and there are no licensing questions.
+
+**Tests** (51, Vitest + jsdom): every media type in the preview and the viewer, every column type, the formatting helpers, opening/closing the viewer, and both layouts. jsdom has a fixed viewport and ignores media queries, so the small-screen test copies the rules from the `@media` block into the page and checks the computed styles (`table`/`table-row` vs `block`/`grid`, header visually hidden but not removed, same markup). That checks the CSS contract, not pixels: visual checks would need browser tests (Playwright), which means a new dev dependency.
+
+**Left out for now:** sorting and filtering (next step: signals + `computed()`, `aria-sort` on headers), column show/hide/reorder, paging, editing or deleting entries, dark mode, i18n (dates use the browser's time zone with an English format).
 
 ## My thoughts on the assignment
 

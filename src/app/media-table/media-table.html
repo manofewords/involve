@@ -1,0 +1,62 @@
+<!--
+  Explicit ARIA roles: the list layout changes `display` on table elements, which makes
+  some browsers drop the implicit table semantics. The roles keep them for screen readers.
+-->
+<table class="media-table" role="table">
+  <caption class="visually-hidden">
+    {{
+      caption()
+    }}
+  </caption>
+  <thead role="rowgroup">
+    <tr role="row">
+      @for (column of columns(); track column.key) {
+        <th role="columnheader" scope="col" [attr.data-column]="column.key">{{ column.label }}</th>
+      }
+    </tr>
+  </thead>
+  <tbody role="rowgroup">
+    @for (entry of entries(); track entry.id) {
+      <tr role="row" class="media-table__row">
+        @for (column of columns(); track column.key) {
+          <td
+            role="cell"
+            class="cell cell--{{ column.type }}"
+            [attr.data-column]="column.key"
+            [attr.data-label]="column.label"
+          >
+            @switch (column.type) {
+              @case ('id') {
+                <code class="cell__id">{{ column.value(entry) }}</code>
+              }
+              @case ('text') {
+                <span class="cell__text" [class.cell__text--emphasis]="column.emphasis">{{
+                  column.value(entry)
+                }}</span>
+              }
+              @case ('date') {
+                <time [attr.datetime]="column.value(entry)">{{
+                  column.value(entry) | date: 'd MMM y, HH:mm'
+                }}</time>
+              }
+              @case ('mediaType') {
+                <span class="badge badge--{{ entry.media.type }}">{{
+                  mediaTypeLabels[entry.media.type]
+                }}</span>
+              }
+              @case ('preview') {
+                <app-media-preview [entry]="entry" (view)="view.emit(entry)" />
+              }
+            }
+          </td>
+        }
+      </tr>
+    } @empty {
+      <tr role="row">
+        <td role="cell" class="cell cell--empty" [attr.colspan]="columns().length">
+          No entries yet.
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

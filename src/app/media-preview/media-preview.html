@@ -1,0 +1,71 @@
+@let item = media();
+@switch (item.type) {
+  @case ('image') {
+    <button
+      type="button"
+      class="preview preview--image"
+      [attr.aria-label]="'View image: ' + entry().name"
+      (click)="view.emit()"
+    >
+      <img
+        class="preview__thumb"
+        [src]="item.thumbnailSrc"
+        alt=""
+        width="96"
+        height="64"
+        loading="lazy"
+      />
+    </button>
+  }
+  @case ('video') {
+    <button
+      type="button"
+      class="preview preview--video"
+      [attr.aria-label]="'Play video: ' + entry().name"
+      (click)="view.emit()"
+    >
+      <img
+        class="preview__thumb"
+        [src]="item.posterSrc"
+        alt=""
+        width="96"
+        height="64"
+        loading="lazy"
+      />
+      <span class="preview__play" aria-hidden="true"></span>
+      <span class="preview__duration">{{ formatDuration(item.durationSeconds) }}</span>
+    </button>
+  }
+  @case ('audio') {
+    <button
+      type="button"
+      class="preview preview--audio"
+      [attr.aria-label]="'Play audio: ' + entry().name"
+      (click)="view.emit()"
+    >
+      <span class="preview__play" aria-hidden="true"></span>
+      <span class="preview__duration">{{ formatDuration(item.durationSeconds) }}</span>
+    </button>
+  }
+  @case ('text') {
+    <button
+      type="button"
+      class="preview preview--text"
+      [attr.aria-label]="'Read text: ' + entry().name"
+      (click)="view.emit()"
+    >
+      <span class="preview__excerpt">{{ item.content }}</span>
+    </button>
+  }
+  @case ('file') {
+    <a
+      class="preview preview--file"
+      [href]="item.src"
+      [attr.download]="item.fileName"
+      [attr.aria-label]="'Download ' + item.fileName + ', ' + formatFileSize(item.sizeBytes)"
+    >
+      <span class="preview__extension" aria-hidden="true">{{ fileExtension(item.fileName) }}</span>
+      <span class="preview__size">{{ formatFileSize(item.sizeBytes) }}</span>
+    </a>
+  }
+}

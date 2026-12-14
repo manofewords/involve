@@ -1,0 +1,84 @@
+.viewer {
+  width: min(56rem, 100vw - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: 0; // so that clicks on the padding are not mistaken for backdrop clicks
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 1rem 3rem rgb(0 0 0 / 0.3);
+
+  &::backdrop {
+    background: rgb(15 23 42 / 0.7);
+  }
+}
+
+.viewer__content {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.viewer__header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.viewer__title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.viewer__type {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.viewer__close {
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--color-accent);
+  }
+}
+
+.viewer__image,
+.viewer__video {
+  display: block;
+  width: 100%;
+  max-height: 70dvh;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: black;
+}
+
+.viewer__audio {
+  width: 100%;
+}
+
+.viewer__text {
+  max-width: 65ch;
+  line-height: 1.6;
+
+  p {
+    margin: 0 0 1em;
+  }
+}
+
+.viewer__description {
+  margin: 0;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,7 @@
+{
+  "format": "zip",
+  "includeMetadata": true,
+  "imageQuality": 0.85,
+  "maxVideoResolution": "1080p",
+  "notifyOnCompletion": ["owner", "team"]
+}

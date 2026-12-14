@@ -1,0 +1,190 @@
+// One markup, two layouts. Large screens get the browser's native table layout plus some
+// styling. Below the breakpoint, the same elements are turned into a list of cards.
+$list-breakpoint: 64rem;
+
+:host {
+  display: block;
+}
+
+.media-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-surface);
+}
+
+th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.75rem;
+  border-bottom: 2px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-align: start;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.cell {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.media-table__row:hover {
+  background: var(--color-surface-muted);
+}
+
+.cell__id {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.cell__text--emphasis {
+  font-weight: 600;
+}
+
+.cell--text[data-column='description'] {
+  max-width: 28rem;
+  color: var(--color-text-muted);
+}
+
+.cell--date {
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cell--empty {
+  padding: 2rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge--image {
+  background: var(--color-image-bg);
+  color: var(--color-image);
+}
+.badge--video {
+  background: var(--color-video-bg);
+  color: var(--color-video);
+}
+.badge--audio {
+  background: var(--color-audio-bg);
+  color: var(--color-audio);
+}
+.badge--text {
+  background: var(--color-text-bg);
+  color: var(--color-text-type);
+}
+.badge--file {
+  background: var(--color-file-bg);
+  color: var(--color-file);
+}
+
+// ---------------------------------------------------------------------------
+// List layout for small screens
+// ---------------------------------------------------------------------------
+@media (width < $list-breakpoint) {
+  .media-table,
+  tbody {
+    display: block;
+    background: none;
+  }
+
+  // Column headers are redundant in a card, but stay available to screen readers.
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  // Each row becomes a card. Cells are placed by their column key, so the visual order
+  // can differ from the table order without changing the markup.
+  .media-table__row {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    grid-template-areas:
+      'preview name name'
+      'preview type id'
+      'description description description'
+      'created created created'
+      'modified modified modified';
+    align-items: center;
+    gap: 0.25rem 0.75rem;
+    margin-block-end: 0.75rem;
+    padding: 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+  }
+
+  .media-table__row:hover {
+    background: var(--color-surface);
+  }
+
+  .cell {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  [data-column='preview'] {
+    grid-area: preview;
+    margin-inline-end: 0.25rem;
+  }
+  [data-column='name'] {
+    grid-area: name;
+    align-self: end;
+  }
+  [data-column='type'] {
+    grid-area: type;
+    align-self: start;
+  }
+  [data-column='id'] {
+    grid-area: id;
+    align-self: start;
+  }
+  [data-column='description'] {
+    grid-area: description;
+    max-width: none;
+    margin-block-start: 0.5rem;
+  }
+  [data-column='created'] {
+    grid-area: created;
+  }
+  [data-column='modified'] {
+    grid-area: modified;
+  }
+
+  // Labels that the table header would otherwise provide.
+  .cell--date {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+
+    &::before {
+      content: attr(data-label) ': ';
+    }
+  }
+
+  .cell--empty {
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius);
+  }
+}

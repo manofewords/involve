@@ -1,0 +1,49 @@
+<dialog
+  #dialog
+  class="viewer"
+  aria-labelledby="viewer-title"
+  (close)="closed.emit()"
+  (click)="onDialogClick($event)"
+>
+  @if (entry(); as current) {
+    <div class="viewer__content">
+      <header class="viewer__header">
+        <div>
+          <h2 id="viewer-title" class="viewer__title">{{ current.name }}</h2>
+          <p class="viewer__type">{{ mediaTypeLabels[current.media.type] }}</p>
+        </div>
+        <button type="button" class="viewer__close" aria-label="Close" (click)="close()">×</button>
+      </header>
+
+      <!-- Media elements only exist while the dialog is open, so playback stops on close. -->
+      @let item = current.media;
+      @switch (item.type) {
+        @case ('image') {
+          <img class="viewer__image" [src]="item.src" [alt]="item.alt" />
+        }
+        @case ('video') {
+          <video
+            class="viewer__video"
+            [src]="item.src"
+            [poster]="item.posterSrc"
+            controls
+            autoplay
+            playsinline
+          ></video>
+        }
+        @case ('audio') {
+          <audio class="viewer__audio" [src]="item.src" controls autoplay></audio>
+        }
+        @case ('text') {
+          <div class="viewer__text">
+            @for (paragraph of item.content.split('\n\n'); track $index) {
+              <p>{{ paragraph }}</p>
+            }
+          </div>
+        }
+      }
+
+      <p class="viewer__description">{{ current.description }}</p>
+    </div>
+  }
+</dialog>

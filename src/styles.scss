@@ -1,1 +1,56 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --color-text: #0f172a;
+  --color-text-muted: #475569;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f1f5f9;
+  --color-background: #f8fafc;
+  --color-border: #e2e8f0;
+  --color-accent: #2563eb;
+  --radius: 0.5rem;
+
+  // One colour pair per media type (text on tinted background, contrast ≥ 4.5:1).
+  --color-image: #166534;
+  --color-image-bg: #dcfce7;
+  --color-video: #9a3412;
+  --color-video-bg: #ffedd5;
+  --color-audio: #6b21a8;
+  --color-audio-bg: #f3e8ff;
+  --color-text-type: #1e40af;
+  --color-text-bg: #dbeafe;
+  --color-file: #334155;
+  --color-file-bg: #e2e8f0;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.4;
+}
+
+// Keep the page from scrolling behind an open modal dialog.
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
