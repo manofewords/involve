@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" role="img" aria-label="State lives in App: inputs flow down, outputs flow up" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13">
+<style>
+  .ink { fill: #1f2328; }
+  .quiet { fill: #59636e; font-size: 11.5px; }
+  .name { fill: #1f2328; font-weight: 600; }
+  .title { fill: #1f2328; font-size: 15px; font-weight: 600; }
+  .node, .frame { fill: none; stroke: #8c959f; stroke-width: 1.25; }
+  .state { fill: rgba(37, 99, 235, 0.12); stroke: #2563eb; stroke-width: 2; }
+  .edge { fill: none; stroke: #8c959f; stroke-width: 1.25; }
+  .head { fill: #8c959f; }
+  @media (prefers-color-scheme: dark) {
+    .ink, .name, .title { fill: #e6edf3; }
+    .quiet { fill: #9198a1; }
+    .node, .frame, .edge { stroke: #6e7681; }
+    .head { fill: #6e7681; }
+    .state { fill: rgba(96, 165, 250, 0.15); stroke: #60a5fa; }
+  }
+</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+<text class="title" x="24" y="30">State lives in App: inputs flow down, outputs flow up</text>
+<rect class="frame" x="24" y="52" width="712" height="112" rx="8"/>
+<text class="name" x="40" y="76">App (root component, owns the state)</text>
+<rect class="state" x="40.0" y="92" width="200" height="56" rx="8"/>
+<text class="name" x="140" y="116" text-anchor="middle">filter</text>
+<text class="quiet" x="140" y="134" text-anchor="middle">signal(EMPTY_FILTER)</text>
+<rect class="state" x="280.0" y="92" width="200" height="56" rx="8"/>
+<text class="name" x="380" y="116" text-anchor="middle">visibleEntries</text>
+<text class="quiet" x="380" y="134" text-anchor="middle">computed: filterEntries()</text>
+<rect class="state" x="520.0" y="92" width="200" height="56" rx="8"/>
+<text class="name" x="620" y="116" text-anchor="middle">selected</text>
+<text class="quiet" x="620" y="134" text-anchor="middle">signal: entry or null</text>
+<path class="edge" marker-end="url(#arrow)" d="M240.0 120.0H280.0"/>
+<path class="edge" marker-end="url(#arrow)" d="M350 148V272"/>
+<path class="edge" marker-end="url(#arrow)" d="M410 272V228H560V148"/>
+<path class="edge" marker-end="url(#arrow)" d="M600 148V272"/>
+<path class="edge" marker-end="url(#arrow)" d="M660 272V148"/>
+<path class="edge" marker-end="url(#arrow)" d="M350 344V420"/>
+<path class="edge" marker-end="url(#arrow)" d="M410 420V344"/>
+<path class="edge" marker-start="url(#arrow)" marker-end="url(#arrow)" d="M140 148V272"/>
+<rect class="node" x="40.0" y="272" width="200" height="72" rx="8"/>
+<text class="name" x="140" y="296" text-anchor="middle">MediaFilter</text>
+<text class="quiet" x="140" y="314" text-anchor="middle">model filter</text>
+<text class="quiet" x="140" y="330" text-anchor="middle">reads the form on every input</text>
+<rect class="node" x="280.0" y="272" width="200" height="72" rx="8"/>
+<text class="name" x="380" y="296" text-anchor="middle">MediaTable</text>
+<text class="quiet" x="380" y="314" text-anchor="middle">input entries, model sort</text>
+<text class="quiet" x="380" y="330" text-anchor="middle">computed sortedEntries</text>
+<rect class="node" x="520.0" y="272" width="200" height="72" rx="8"/>
+<text class="name" x="620" y="296" text-anchor="middle">MediaViewer</text>
+<text class="quiet" x="620" y="314" text-anchor="middle">input entry, output closed</text>
+<text class="quiet" x="620" y="330" text-anchor="middle">effect: showModal / close</text>
+<rect class="node" x="280.0" y="420" width="200" height="56" rx="8"/>
+<text class="name" x="380" y="444" text-anchor="middle">MediaPreview (per row)</text>
+<text class="quiet" x="380" y="462" text-anchor="middle">output view (files just download)</text>
+<text class="quiet" x="260.0" y="112.0" text-anchor="middle">reads</text>
+<text class="quiet" x="148" y="236">[(filter)] two-way</text>
+<text class="quiet" x="342" y="196" text-anchor="end">[entries]</text>
+<text class="quiet" x="485.0" y="220" text-anchor="middle">(view): selected.set(entry)</text>
+<text class="quiet" x="607" y="254">[entry]</text>
+<text class="quiet" x="668" y="214">(closed): null</text>
+<text class="quiet" x="342" y="386" text-anchor="end">[entry]</text>
+<text class="quiet" x="418" y="386">(view)</text>
+</svg>
